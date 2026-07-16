@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Codex Theme Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Codex Theme Studio">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+          <span>CODEX THEME</span>
+          <em>STUDIO</em>
+        </div>
+        <div class="runtime-chip" id="runtime-chip" data-state="offline">
+          <span class="status-orb" aria-hidden="true"></span>
+          <span id="runtime-label">正在连接本地 Helper</span>
+        </div>
+        <div class="local-note"><span aria-hidden="true">⌁</span> 仅在本机运行</div>
+      </header>
+
+      <main class="workspace">
+        <aside class="library" aria-label="主题库">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LIBRARY</p>
+              <h1>主题库</h1>
+            </div>
+            <button class="icon-button" id="new-theme" type="button" title="从图片创建主题" aria-label="从图片创建主题">＋</button>
+          </div>
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="theme-search" type="search" placeholder="搜索主题" autocomplete="off">
+          </label>
+          <div class="theme-list" id="theme-list" role="listbox" aria-label="可用主题"></div>
+          <div class="library-foot">
+            <strong id="theme-count">0 个主题</strong>
+            <span>图片和配置只保存在本机</span>
+          </div>
+        </aside>
+
+        <section class="stage" aria-label="实时预览">
+          <div class="stage-heading">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <div class="title-line">
+                <input id="theme-name" class="theme-name" value="Studio Night" maxlength="80" aria-label="主题名称">
+                <span class="unsaved-dot" id="unsaved-dot" title="有未保存的修改"></span>
+              </div>
+            </div>
+            <div class="studio-module-tabs" role="toolbar" aria-label="Studio 模块">
+              <button type="button" data-module-select="sidebar">侧边栏</button>
+              <button type="button" data-module-select="icon">图标</button>
+              <button type="button" data-module-select="copy" class="active">文案</button>
+              <button type="button" data-module-select="cards">卡片</button>
+              <button type="button" data-module-select="composer">输入框</button>
+            </div>
+            <div class="preview-tools" aria-label="预览模式">
+              <button class="segment active" type="button" data-preview="desktop">编辑</button>
+              <button class="segment" type="button" data-preview="clean">预览</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <div class="preview-window" id="preview-window">
+              <div class="preview-backdrop" id="preview-backdrop"></div>
+              <div class="window-bar">
+                <div class="window-left" aria-hidden="true">
+                  <div class="traffic-lights"><i></i><i></i><i></i></div>
+                  <div class="window-navigation"><i>▯</i><i>‹</i><i>›</i></div>
+                </div>
+                <span></span>
+                <div class="window-actions"><i></i><i></i></div>
+              </div>
+              <div class="mock-app">
+                <aside class="mock-sidebar" data-studio-module="sidebar" data-module-label="侧边栏">
+                  <div class="mock-wordmark"><b id="preview-sidebar-brand" data-inline-edit="sidebar.brand" title="双击编辑">Codex</b><i aria-hidden="true">⌕</i></div>
+                  <nav class="mock-sidebar-actions" aria-label="侧边栏入口预览">
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="newTask"><i>✎</i><span>新建任务</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="scheduled"><i>◷</i><span>已安排</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="plugins"><i>◎</i><span>插件</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="sites"><i>▦</i><span>站点</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="pullRequests"><i>⑂</i><span>拉取请求</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="chat"><i>⊕</i><span>聊天</span></button>
+                  </nav>
+                  <div class="mock-section-label">项目</div>
+                  <div class="mock-thread active"><span></span><i>主题管理工具</i></div>
+                  <div class="mock-thread"><span></span><i>优化应用体验</i></div>
+                  <div class="mock-thread"><span></span><i>检查项目结构</i></div>
+                  <div class="mock-user"><span>W</span><i>Workspace</i><b>•••</b></div>
+                </aside>
+                <section class="mock-main">
+                  <div class="mock-conversation">
+                    <div class="mock-welcome-component" id="preview-welcome" role="group" aria-label="欢迎区模块">
+                      <div class="mock-home-icon" id="preview-home-icon" data-studio-module="icon" data-module-label="欢迎图标" data-module-draggable="true" aria-hidden="true"><span>›_</span></div>
+                      <div class="mock-welcome-copy" id="preview-welcome-copy" data-studio-module="copy" data-module-label="欢迎文案" data-module-draggable="true">
+                        <div class="mock-kicker" id="preview-kicker" data-inline-edit="copy.kicker" title="双击编辑">CODING WITH CONTEXT</div>
+                        <h2 id="preview-headline" data-inline-edit="copy.headline" title="双击编辑">今天想构建什么？</h2>
+                        <p id="preview-subtitle" data-inline-edit="copy.subtitle" title="双击编辑">主题定义保持简单，体验保持完整。</p>
+                      </div>
+                      <div class="mock-suggestions" id="preview-suggestions" data-studio-module="cards" data-module-label="快捷卡片" data-module-draggable="true" aria-label="快捷卡片预览">
+                        <button type="button" tabindex="-1" data-preview-card="0"><i></i><span data-inline-edit="card.0" title="双击编辑">探索并理解代码</span></button>
+                        <button type="button" tabindex="-1" data-preview-card="1"><i></i><span data-inline-edit="card.1" title="双击编辑">构建新功能、应用或工具</span></button>
+                        <button type="button" tabindex="-1" data-preview-card="2"><i></i><span data-inline-edit="card.2" title="双击编辑">审查代码并提出修改建议</span></button>
+                        <button type="button" tabindex="-1" data-preview-card="3"><i></i><span data-inline-edit="card.3" title="双击编辑">修复问题和失败</span></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mock-composer" data-studio-module="composer" data-module-label="输入框">
+                    <span>输入下一步需求</span>
+                    <div><i>＋</i><b>⌘ ↵</b><button type="button" tabindex="-1">↑</button></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <div class="apply-dock">
+            <div class="apply-state">
+              <span class="state-symbol" id="state-symbol" aria-hidden="true">○</span>
+              <div><strong id="phase-title">准备就绪</strong><small id="phase-detail">选择主题并应用到 Codex</small></div>
+            </div>
+            <div class="dock-actions">
+              <button class="text-button danger" id="delete-theme" type="button" disabled>删除</button>
+              <button class="text-button" id="pause-theme" type="button">暂停主题</button>
+              <button class="primary-button" id="apply-theme" type="button"><span>应用到 Codex</span><b aria-hidden="true">↗</b></button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector" aria-label="主题参数">
+          <div class="panel-heading inspector-heading">
+            <div><p class="eyebrow">INSPECTOR</p><h2>主题参数</h2></div>
+            <button class="text-button compact" id="reset-theme" type="button">重置</button>
+          </div>
+
+          <section class="control-section module-inspector">
+            <div class="section-title"><strong id="selected-module-name">欢迎文案</strong><span>画布模块</span></div>
+            <div class="component-position-row">
+              <span><i aria-hidden="true">⌖</i><b id="module-position-status">X 0 · Y 0</b></span>
+              <button id="module-reset-position" type="button">重置模块</button>
+            </div>
+            <p>单击选中，拖拽移动；双击文字直接编辑。预览模式不会显示辅助框。</p>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title"><strong>主视觉</strong><span id="image-state">没有图片</span></div>
+            <button class="image-drop" id="image-drop" type="button">
+              <span class="image-icon" aria-hidden="true">◫</span>
+              <span><strong>选择背景图片</strong><small>PNG、JPEG、WebP · 最大 8 MB</small></span>
+              <b aria-hidden="true">›</b>
+            </button>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title"><strong>颜色</strong><button id="extract-colors" type="button" disabled>从图片取色</button></div>
+            <div class="color-controls">
+              <label><span>强调色</span><span class="color-input"><input type="color" data-color="accent"><input type="text" data-color-text="accent" maxlength="7"></span></label>
+              <label><span>辅助色</span><span class="color-input"><input type="color" data-color="secondary"><input type="text" data-color-text="secondary" maxlength="7"></span></label>
+              <label><span>界面底色</span><span class="color-input"><input type="color" data-color="surface"><input type="text" data-color-text="surface" maxlength="7"></span></label>
+              <label><span>文字颜色</span><span class="color-input"><input type="color" data-color="text"><input type="text" data-color-text="text" maxlength="7"></span></label>
+            </div>
+          </section>
+
+          <section class="control-section welcome-controls">
+            <div class="section-title"><strong>欢迎区</strong><span>模块化编辑</span></div>
+            <div class="alignment-switch" role="group" aria-label="欢迎组件文字对齐">
+              <button type="button" data-welcome-align="left">左对齐</button>
+              <button type="button" data-welcome-align="center" class="active">居中</button>
+              <button type="button" data-welcome-align="right">右对齐</button>
+            </div>
+            <div class="visibility-controls">
+              <label class="visibility-row"><span>欢迎图标</span><input type="checkbox" data-welcome-visibility="icon" checked><i aria-hidden="true"></i></label>
+              <label class="visibility-row"><span>标题文案</span><input type="checkbox" data-welcome-visibility="copy" checked><i aria-hidden="true"></i></label>
+              <div class="card-visibility-control">
+                <span>快捷卡片</span>
+                <div role="group" aria-label="快捷卡片显隐">
+                  <button type="button" data-welcome-card="0" aria-pressed="true">探索</button>
+                  <button type="button" data-welcome-card="1" aria-pressed="true">构建</button>
+                  <button type="button" data-welcome-card="2" aria-pressed="true">审查</button>
+                  <button type="button" data-welcome-card="3" aria-pressed="true">修复</button>
+                </div>
+              </div>
+            </div>
+            <div class="copy-controls">
+              <label><span>眉题</span><input type="text" data-copy="kicker" maxlength="40" placeholder="CODING WITH CONTEXT"></label>
+              <label><span>标题</span><input type="text" data-copy="headline" maxlength="80" placeholder="今天想构建什么？"></label>
+              <label><span>说明</span><textarea data-copy="subtitle" maxlength="140" rows="2" placeholder="主题定义保持简单，体验保持完整。"></textarea></label>
+            </div>
+          </section>
+
+          <section class="control-section sidebar-controls">
+            <div class="section-title"><strong>侧边栏</strong><span>品牌与入口</span></div>
+            <label class="sidebar-brand-control"><span>左上角名称</span><input id="sidebar-brand" type="text" maxlength="24" placeholder="Codex"></label>
+            <div class="sidebar-action-control">
+              <span>入口显隐</span>
+              <div role="group" aria-label="侧边栏入口显隐">
+                <button type="button" data-sidebar-action="newTask" aria-pressed="true">新任务</button>
+                <button type="button" data-sidebar-action="scheduled" aria-pressed="true">已安排</button>
+                <button type="button" data-sidebar-action="plugins" aria-pressed="true">插件</button>
+                <button type="button" data-sidebar-action="sites" aria-pressed="true">站点</button>
+                <button type="button" data-sidebar-action="pullRequests" aria-pressed="true">拉取请求</button>
+                <button type="button" data-sidebar-action="chat" aria-pressed="true">聊天</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title"><strong>材质</strong><span>玻璃表面</span></div>
+            <div class="range-controls">
+              <label><span>透明度 <output data-output="glassOpacity"></output></span><input type="range" data-range="glassOpacity" min="0.35" max="1" step="0.01"></label>
+              <label><span>模糊 <output data-output="blur"></output></span><input type="range" data-range="blur" min="0" max="36" step="1"></label>
+              <label><span>圆角 <output data-output="radius"></output></span><input type="range" data-range="radius" min="0" max="28" step="1"></label>
+              <label><span>背景压暗 <output data-output="backdropDim"></output></span><input type="range" data-range="backdropDim" min="0" max="0.75" step="0.01"></label>
+            </div>
+          </section>
+
+          <section class="control-section composition-section">
+            <div class="section-title"><strong>构图</strong><span>背景焦点</span></div>
+            <div class="position-grid" id="position-grid" role="group" aria-label="背景焦点">
+              <button type="button" data-position="0,0"></button><button type="button" data-position="50,0"></button><button type="button" data-position="100,0"></button>
+              <button type="button" data-position="0,50"></button><button type="button" data-position="50,50"></button><button type="button" data-position="100,50"></button>
+              <button type="button" data-position="0,100"></button><button type="button" data-position="50,100"></button><button type="button" data-position="100,100"></button>
+            </div>
+            <div class="scale-switch"><button type="button" data-scale="cover" class="active">铺满</button><button type="button" data-scale="contain">完整显示</button></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <input id="image-picker" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+    <dialog id="restart-dialog">
+      <form method="dialog" class="dialog-content">
+        <span class="dialog-mark" aria-hidden="true">↻</span>
+        <p class="eyebrow">ONE-TIME RESTART</p>
+        <h2>需要重新启动 Codex</h2>
+        <p>为了建立本次本地调试会话，工具会先请求 Codex 正常退出，再自动打开并应用主题。当前任务请先保存。</p>
+        <div class="dialog-actions"><button value="cancel" class="text-button">取消</button><button value="confirm" class="primary-button">重启并应用</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

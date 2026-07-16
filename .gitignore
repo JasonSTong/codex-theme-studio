@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+.idea/
+.vscode/
+.codex-theme-studio-state/

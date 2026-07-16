@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "studio-night",
+  "name": "Studio Night",
+  "palette": {
+    "accent": "#73DACA",
+    "secondary": "#8AA7FF",
+    "surface": "#12151A",
+    "text": "#EEF2F5"
+  },
+  "material": {
+    "glassOpacity": 0.82,
+    "blur": 20,
+    "radius": 16,
+    "backdropDim": 0.28
+  },
+  "composition": {
+    "positionX": 72,
+    "positionY": 50,
+    "scale": "cover"
+  },
+  "copy": {
+    "kicker": "CODING WITH CONTEXT",
+    "headline": "今天想构建什么？",
+    "subtitle": "主题定义保持简单，体验保持完整。"
+  },
+  "hero": null
+}

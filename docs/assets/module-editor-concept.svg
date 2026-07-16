@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Modular Studio editing model</title>
+  <desc id="desc">A Codex preview divided into sidebar, icon, copy, cards and composer modules with direct selection, drag, editing and visibility controls.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b0e12"/><stop offset="1" stop-color="#172126"/></linearGradient>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11161b"/><stop offset="1" stop-color="#202b35"/></linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0l12 6-12 6z" fill="#73daca"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity=".42"/></filter>
+  </defs>
+  <rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+  <text x="82" y="84" fill="#f2f6f5" font-family="Inter,system-ui,sans-serif" font-size="40" font-weight="750">Studio module model</text>
+  <text x="82" y="122" fill="#84908f" font-family="Inter,system-ui,sans-serif" font-size="19">所见即所得：选择模块、拖拽移动、双击文字编辑、独立显隐</text>
+
+  <g filter="url(#shadow)">
+    <rect x="76" y="176" width="1088" height="660" rx="28" fill="#0d1115" stroke="#354047"/>
+    <rect x="76" y="176" width="1088" height="48" rx="28" fill="#151b22"/>
+    <circle cx="106" cy="200" r="6" fill="#5b636b"/><circle cx="128" cy="200" r="6" fill="#5b636b"/><circle cx="150" cy="200" r="6" fill="#5b636b"/>
+    <rect x="76" y="224" width="198" height="612" fill="#10151a" stroke="#293137"/>
+    <text x="102" y="270" fill="#eef3f2" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Codex</text>
+    <g fill="#7e8987" font-family="Inter,system-ui,sans-serif" font-size="15"><text x="102" y="320">＋ New task</text><text x="102" y="356">◷ Scheduled</text><text x="102" y="392">◎ Plugins</text><text x="102" y="428">▦ Sites</text></g>
+    <rect x="88" y="238" width="174" height="212" rx="12" fill="none" stroke="#8aa7ff" stroke-width="2" stroke-dasharray="8 7"/>
+    <rect x="98" y="226" width="86" height="24" rx="12" fill="#202838"/><text x="112" y="243" fill="#9db2ff" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">SIDEBAR</text>
+
+    <rect x="274" y="224" width="890" height="612" fill="url(#canvas)"/>
+    <circle cx="686" cy="340" r="30" fill="none" stroke="#73daca" stroke-width="3"/>
+    <text x="674" y="348" fill="#73daca" font-family="ui-monospace,monospace" font-size="17">›_</text>
+    <rect x="645" y="300" width="82" height="78" rx="12" fill="none" stroke="#73daca" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="646" y="292" fill="#73daca" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">ICON</text>
+
+    <text x="534" y="436" fill="#73daca" font-family="ui-monospace,monospace" font-size="13" font-weight="700" letter-spacing="3">CODING WITH CONTEXT</text>
+    <text x="484" y="486" fill="#f4f7f6" font-family="Inter,system-ui,sans-serif" font-size="38" font-weight="720">今天想构建什么？</text>
+    <text x="524" y="520" fill="#91a09e" font-family="Inter,system-ui,sans-serif" font-size="16">主题定义保持简单，体验保持完整。</text>
+    <rect x="452" y="400" width="470" height="140" rx="12" fill="none" stroke="#73daca" stroke-width="2"/>
+    <rect x="836" y="388" width="74" height="24" rx="12" fill="#17322d"/><text x="850" y="405" fill="#73daca" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">COPY</text>
+
+    <g fill="#141a20" stroke="#3a454b"><rect x="370" y="584" width="176" height="98" rx="16"/><rect x="562" y="584" width="176" height="98" rx="16"/><rect x="754" y="584" width="176" height="98" rx="16"/><rect x="946" y="584" width="176" height="98" rx="16"/></g>
+    <g fill="#d8dfdd" font-family="Inter,system-ui,sans-serif" font-size="15"><text x="394" y="648">Explore</text><text x="586" y="648">Build</text><text x="778" y="648">Review</text><text x="970" y="648">Fix</text></g>
+    <rect x="352" y="566" width="788" height="134" rx="18" fill="none" stroke="#8aa7ff" stroke-width="2" stroke-dasharray="8 7"/>
+    <rect x="1050" y="554" width="78" height="24" rx="12" fill="#202838"/><text x="1062" y="571" fill="#9db2ff" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">CARDS</text>
+
+    <rect x="500" y="750" width="438" height="62" rx="20" fill="#141b21" stroke="#526068"/>
+    <text x="526" y="786" fill="#778482" font-family="Inter,system-ui,sans-serif" font-size="15">输入下一步需求</text>
+    <rect x="488" y="738" width="462" height="86" rx="20" fill="none" stroke="#73daca" stroke-width="2" stroke-dasharray="8 7"/>
+    <text x="862" y="730" fill="#73daca" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">COMPOSER</text>
+  </g>
+
+  <g font-family="Inter,system-ui,sans-serif">
+    <text x="1240" y="222" fill="#73daca" font-size="15" font-weight="750" letter-spacing="3">INTERACTION</text>
+    <text x="1240" y="270" fill="#f1f5f4" font-size="27" font-weight="720">One canvas,</text><text x="1240" y="304" fill="#f1f5f4" font-size="27" font-weight="720">five modules.</text>
+    <g fill="#c5cecc" font-size="19"><text x="1262" y="374">1. Click to select</text><text x="1262" y="422">2. Drag movable modules</text><text x="1262" y="470">3. Double-click to edit</text><text x="1262" y="518">4. Toggle visibility</text><text x="1262" y="566">5. Preview without guides</text></g>
+    <rect x="1228" y="630" width="286" height="122" rx="20" fill="#10161a" stroke="#30403d"/>
+    <text x="1258" y="674" fill="#73daca" font-size="16" font-weight="720">Normalized coordinates</text>
+    <text x="1258" y="708" fill="#8c9896" font-family="ui-monospace,monospace" font-size="15">offsetX / offsetY</text>
+    <text x="1258" y="734" fill="#8c9896" font-size="14">relative to main content</text>
+  </g>
+  <path d="M1164 470h48" stroke="#73daca" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "paper-light",
+  "name": "Paper Light",
+  "palette": {
+    "accent": "#2F6BFF",
+    "secondary": "#B54C82",
+    "surface": "#F3F1EB",
+    "text": "#20242B"
+  },
+  "material": {
+    "glassOpacity": 0.9,
+    "blur": 12,
+    "radius": 14,
+    "backdropDim": 0.08
+  },
+  "composition": {
+    "positionX": 50,
+    "positionY": 50,
+    "scale": "cover"
+  },
+  "copy": {
+    "kicker": "CLEAR SPACE, CLEAR MIND",
+    "headline": "从一个清晰的想法开始。",
+    "subtitle": "减少视觉噪音，把注意力留给正在解决的问题。"
+  },
+  "hero": null
+}
