@@ -6,47 +6,47 @@
 
 Codex Theme Studio is a visual Codex Desktop theme manager, theme editor, and customization tool with live preview, draggable modules, light/dark palettes, local backgrounds, hot reload, and one-click native UI restoration.
 
-![Codex Theme Studio workspace](docs/assets/studio-workspace.jpg)
+![Codex Theme Studio live workspace](docs/assets/screenshots/studio-workspace-live.jpg)
 
 Public preview: `0.0.1` · Platform: macOS · Runtime: Node.js 22+
 
 This is an independent, clean-room implementation. It does not include code or assets from third-party theme projects, modify `app.asar`, or replace files inside the Codex application. It is not an official OpenAI product.
 
-## Theme concepts
+## Live theme previews
 
-These concepts explore how far Codex Desktop can be themed while keeping its original sidebar, welcome area, quick actions, and composer intact. They are design directions rather than bundled themes in the current release.
+Every screenshot below comes from the running Studio and shows the real theme library, live preview, and inspector. The preview uses only built-in sample copy; it contains no user Codex conversations, tasks, or workspace data.
 
 <p align="center">
-  <img src="docs/assets/concepts/rick-and-morty-codex-desktop.png" alt="Rick and Morty inspired Codex Desktop theme concept" width="100%">
-  <br><sub>Interdimensional Lab</sub>
+  <img src="docs/assets/screenshots/studio-codex-2007-live.jpg" alt="Live Codex 2007 classic blue theme in Studio" width="100%">
+  <br><sub>Codex 2007 · Native Classic Blue</sub>
 </p>
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/mortal-cultivation-codex-desktop.png" alt="Mortal cultivation Codex Desktop theme concept"><br>
-      <sub>Mortal Cultivation</sub>
+      <img src="docs/assets/screenshots/studio-rick-morty-live.jpg" alt="Live Rick and Morty theme in Studio"><br>
+      <sub>Rick &amp; Morty · Interdimensional Lab</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/neon-rain-codex-desktop.png" alt="Neon cyberpunk Codex Desktop theme concept"><br>
-      <sub>Neon Rain</sub>
+      <img src="docs/assets/screenshots/studio-ink-jianghu-live.jpg" alt="Live Ink Jianghu theme in Studio"><br>
+      <sub>Ink Jianghu</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/abyssal-lab-codex-desktop.png" alt="Deep sea Codex Desktop theme concept"><br>
-      <sub>Abyssal Lab</sub>
+      <img src="docs/assets/screenshots/studio-cyber-changan-live.jpg" alt="Live Cyber Chang'an theme in Studio"><br>
+      <sub>Cyber Chang'an</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/mosslight-atelier-codex-desktop.png" alt="Solarpunk Codex Desktop theme concept"><br>
-      <sub>Mosslight Atelier</sub>
+      <img src="docs/assets/screenshots/studio-abyssal-fall-live.jpg" alt="Live Abyssal Fall theme in Studio"><br>
+      <sub>Abyssal Fall</sub>
     </td>
   </tr>
 </table>
 
 ## Contents
 
-- [Theme concepts](#theme-concepts)
+- [Live theme previews](#live-theme-previews)
 - [Why this approach](#why-this-approach)
 - [Features](#features)
 - [Modular Studio](#modular-studio)

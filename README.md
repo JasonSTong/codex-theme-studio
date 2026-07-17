@@ -6,47 +6,47 @@
 
 Codex Theme Studio 同时也是一个 Codex Desktop 主题管理器、Codex 换肤工具和本地主题编辑器，支持可视化预览、模块拖拽、深浅配色、背景图片、热更新与一键恢复原生界面。
 
-![Codex Theme Studio 工作台](docs/assets/studio-workspace.jpg)
+![Codex Theme Studio 实机工作台](docs/assets/screenshots/studio-workspace-live.jpg)
 
 公开预览版：`0.0.1` · 平台：macOS · 运行时：Node.js 22+
 
 本项目是独立、从零实现的工具，不包含或搬运第三方主题项目的代码与素材。它不修改 `app.asar`、不替换 Codex 安装资源，也不是 OpenAI 官方产品。
 
-## 主题概念
+## 实机主题预览
 
-以下概念图展示 Codex Desktop 在保留原有侧边栏、欢迎区、快捷卡片和输入框结构时，可以延展出的视觉方向。概念图用于设计探索，不代表当前版本已内置对应主题。
+以下截图均来自当前项目实际运行的 Studio，展示真实主题库、实时预览和参数检查器。预览区域只使用项目内置示例文案，不包含用户的 Codex 对话、任务或工作区数据。
 
 <p align="center">
-  <img src="docs/assets/concepts/rick-and-morty-codex-desktop.png" alt="Rick and Morty inspired Codex Desktop theme concept" width="100%">
-  <br><sub>跨维实验室 · Interdimensional Lab</sub>
+  <img src="docs/assets/screenshots/studio-codex-2007-live.jpg" alt="Codex 2007 原生经典蓝主题在 Studio 中的实机预览" width="100%">
+  <br><sub>Codex 2007 · 原生经典蓝</sub>
 </p>
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/mortal-cultivation-codex-desktop.png" alt="凡人修仙传风格 Codex Desktop 主题概念图"><br>
-      <sub>云海修仙 · Mortal Cultivation</sub>
+      <img src="docs/assets/screenshots/studio-rick-morty-live.jpg" alt="Rick and Morty 主题在 Studio 中的实机预览"><br>
+      <sub>Rick &amp; Morty · 跨维实验室</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/neon-rain-codex-desktop.png" alt="Neon cyberpunk Codex Desktop theme concept"><br>
-      <sub>霓虹雨夜 · Neon Rain</sub>
+      <img src="docs/assets/screenshots/studio-ink-jianghu-live.jpg" alt="水墨江湖主题在 Studio 中的实机预览"><br>
+      <sub>水墨江湖 · Ink Jianghu</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/abyssal-lab-codex-desktop.png" alt="Deep sea Codex Desktop theme concept"><br>
-      <sub>深海实验室 · Abyssal Lab</sub>
+      <img src="docs/assets/screenshots/studio-cyber-changan-live.jpg" alt="赛博长安主题在 Studio 中的实机预览"><br>
+      <sub>赛博长安 · Cyber Chang'an</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/assets/concepts/mosslight-atelier-codex-desktop.png" alt="Solarpunk Codex Desktop theme concept"><br>
-      <sub>苔光工坊 · Mosslight Atelier</sub>
+      <img src="docs/assets/screenshots/studio-abyssal-fall-live.jpg" alt="深渊坠落主题在 Studio 中的实机预览"><br>
+      <sub>深渊坠落 · Abyssal Fall</sub>
     </td>
   </tr>
 </table>
 
 ## 目录
 
-- [主题概念](#主题概念)
+- [实机主题预览](#实机主题预览)
 - [为什么这样实现](#为什么这样实现)
 - [主要能力](#主要能力)
 - [模块化 Studio](#模块化-studio)
