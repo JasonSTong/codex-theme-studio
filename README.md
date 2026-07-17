@@ -44,9 +44,39 @@ Codex Theme Studio 同时也是一个 Codex Desktop 主题管理器、Codex 换�
   </tr>
 </table>
 
+## 角色主题背景
+
+以下展示图以原角色素材为视觉基准，仅扩展环境与画幅，保留人物的身份、造型、服装和姿势。图片统一裁为 `16:9`，用于展示完整背景在 Codex Desktop 中的构图方向。
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/sandrone-clockwork-salon.jpg" alt="桑多涅发条沙龙主题背景"><br>
+      <sub>桑多涅 · 发条沙龙</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/yae-miko-narukami-night.jpg" alt="八重神子鸣神月夜主题背景"><br>
+      <sub>八重神子 · 鸣神月夜</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/cai-xukun-backstage.jpg" alt="蔡徐坤暗场后台主题背景"><br>
+      <sub>蔡徐坤 · 暗场后台</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/sylus-crimson-armory.jpg" alt="Sylus 绯红军械室主题背景"><br>
+      <sub>Sylus · 绯红军械室</sub>
+    </td>
+  </tr>
+</table>
+
+角色名称与形象权利归各自权利方所有；这些展示图仅用于主题设计与界面效果说明，本项目与相关权利方无关联。
+
 ## 目录
 
 - [主题概念](#主题概念)
+- [角色主题背景](#角色主题背景)
 - [为什么这样实现](#为什么这样实现)
 - [主要能力](#主要能力)
 - [模块化 Studio](#模块化-studio)

@@ -44,9 +44,39 @@ These concepts explore how far Codex Desktop can be themed while keeping its ori
   </tr>
 </table>
 
+## Character theme backgrounds
+
+These previews use the original character references as visual anchors while extending only the environment and canvas. Character identity, styling, clothing, and pose are preserved. Every image is cropped to `16:9` to demonstrate a complete Codex Desktop background composition.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/sandrone-clockwork-salon.jpg" alt="Sandrone Clockwork Salon theme background"><br>
+      <sub>Sandrone · Clockwork Salon</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/yae-miko-narukami-night.jpg" alt="Yae Miko Narukami Night theme background"><br>
+      <sub>Yae Miko · Narukami Night</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/cai-xukun-backstage.jpg" alt="Cai Xukun dark backstage theme background"><br>
+      <sub>Cai Xukun · Dark Backstage</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/character-themes/sylus-crimson-armory.jpg" alt="Sylus Crimson Armory theme background"><br>
+      <sub>Sylus · Crimson Armory</sub>
+    </td>
+  </tr>
+</table>
+
+Character names and likenesses belong to their respective rights holders. These previews are provided only to illustrate theme design and UI presentation; this project is not affiliated with those rights holders.
+
 ## Contents
 
 - [Theme concepts](#theme-concepts)
+- [Character theme backgrounds](#character-theme-backgrounds)
 - [Why this approach](#why-this-approach)
 - [Features](#features)
 - [Modular Studio](#modular-studio)
