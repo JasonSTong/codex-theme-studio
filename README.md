@@ -6,7 +6,7 @@
 
 Codex Theme Studio 同时也是一个 Codex Desktop 主题管理器、Codex 换肤工具和本地主题编辑器，支持可视化预览、模块拖拽、深浅配色、背景图片、热更新与一键恢复原生界面。
 
-![Codex Theme Studio 实机工作台](docs/assets/screenshots/studio-workspace-live.jpg)
+![Codex Theme Studio 原神八重神子主题实机工作台](docs/assets/screenshots/studio-genshin-yae-miko-live.jpg)
 
 公开预览版：`0.0.1` · 平台：macOS · 运行时：Node.js 22+
 

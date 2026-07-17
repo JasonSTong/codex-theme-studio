@@ -6,7 +6,7 @@
 
 Codex Theme Studio is a visual Codex Desktop theme manager, theme editor, and customization tool with live preview, draggable modules, light/dark palettes, local backgrounds, hot reload, and one-click native UI restoration.
 
-![Codex Theme Studio live workspace](docs/assets/screenshots/studio-workspace-live.jpg)
+![Codex Theme Studio live workspace with the Genshin Yae Miko theme](docs/assets/screenshots/studio-genshin-yae-miko-live.jpg)
 
 Public preview: `0.0.1` · Platform: macOS · Runtime: Node.js 22+
 
