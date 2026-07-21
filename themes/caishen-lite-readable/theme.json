@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "caishen-lite-readable",
+  "name": "Caishen Lite Readable",
+  "palette": {
+    "accent": "#B84A2A",
+    "secondary": "#D8A642",
+    "surface": "#F8EDDB",
+    "text": "#2F241C"
+  },
+  "material": {
+    "glassOpacity": 0.88,
+    "blur": 14,
+    "radius": 16,
+    "backdropDim": 0.1
+  },
+  "composition": {
+    "positionX": 72,
+    "positionY": 50,
+    "scale": "cover"
+  },
+  "copy": {
+    "kicker": "FORTUNE WITHOUT EYE STRAIN",
+    "headline": "Ship the work, keep the luck.",
+    "subtitle": "A warm light Codex workspace with low-detail reading space and a quiet prosperity palette."
+  },
+  "welcome": {
+    "placement": "native",
+    "positionX": 48,
+    "positionY": 24,
+    "alignment": "center",
+    "visibility": {
+      "icon": true,
+      "copy": true,
+      "cards": [true, true, true, true]
+    },
+    "modules": {
+      "icon": { "offsetX": 0, "offsetY": 0 },
+      "copy": { "offsetX": -4, "offsetY": 0 },
+      "cards": { "offsetX": -3, "offsetY": 4 }
+    },
+    "cardLabels": [
+      "Explore code calmly",
+      "Build the next feature",
+      "Review with clear contrast",
+      "Fix issues without glare"
+    ]
+  },
+  "sidebar": {
+    "brand": "Codex",
+    "visibility": {
+      "newTask": true,
+      "scheduled": true,
+      "plugins": true,
+      "sites": true,
+      "pullRequests": true,
+      "chat": true
+    }
+  },
+  "hero": "hero.webp"
+}
