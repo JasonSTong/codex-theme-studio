@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible Codex Theme Studio problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Codex Theme Studio. Remove access tokens, CDP URLs, private conversations, usernames, IP addresses, and workspace paths before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: Codex Theme Studio version
+      placeholder: 0.0.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS, Codex Desktop, and Node.js versions
+      placeholder: macOS 15.x; Codex Desktop; Node.js 22.x
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: Codex session state
+      options:
+        - Normal launch, not connected
+        - Helper-managed CDP session
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: Describe the smallest repeatable sequence.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Verification output
+      description: Paste the redacted result of npm run verify when available.
+      render: shell
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed tokens, CDP URLs, personal data, private conversations, and local workspace paths.
+          required: true

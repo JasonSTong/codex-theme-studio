@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Codex Theme Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Codex Theme Studio">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+          <span>CODEX THEME</span>
+          <em>STUDIO</em>
+        </div>
+        <nav class="product-nav" aria-label="工作区">
+          <button type="button" data-workspace-view="themes" class="active">主题</button>
+          <button type="button" data-workspace-view="pets">宠物</button>
+        </nav>
+        <div class="runtime-chip" id="runtime-chip" data-state="offline">
+          <span class="status-orb" aria-hidden="true"></span>
+          <span id="runtime-label">正在连接本地 Helper</span>
+        </div>
+        <div class="local-note"><span aria-hidden="true">⌁</span> 仅在本机运行</div>
+      </header>
+
+      <main class="workspace" id="theme-workspace">
+        <aside class="library" aria-label="主题库">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LIBRARY</p>
+              <h1>主题库</h1>
+            </div>
+            <button class="icon-button" id="new-theme" type="button" title="从图片创建主题" aria-label="从图片创建主题">＋</button>
+          </div>
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="theme-search" type="search" placeholder="搜索主题" autocomplete="off">
+          </label>
+          <div class="theme-list" id="theme-list" role="listbox" aria-label="可用主题"></div>
+          <div class="library-foot">
+            <strong id="theme-count">0 个主题</strong>
+            <span>图片和配置只保存在本机</span>
+          </div>
+        </aside>
+
+        <section class="stage" aria-label="实时预览">
+          <div class="stage-heading">
+            <div>
+              <p class="eyebrow">LIVE PREVIEW</p>
+              <div class="title-line">
+                <input id="theme-name" class="theme-name" value="Studio Night" maxlength="80" aria-label="主题名称">
+                <span class="unsaved-dot" id="unsaved-dot" title="有未保存的修改"></span>
+              </div>
+            </div>
+            <div class="stage-quick-actions" role="toolbar" aria-label="快捷操作栏">
+              <div class="studio-module-tabs" role="group" aria-label="Studio 模块">
+                <button type="button" data-module-select="sidebar">侧边栏</button>
+                <button type="button" data-module-select="icon">图标</button>
+                <button type="button" data-module-select="copy" class="active">文案</button>
+                <button type="button" data-module-select="cards">卡片</button>
+                <button type="button" data-module-select="composer">输入框</button>
+                <button type="button" data-module-select="rightSidebar">右侧栏</button>
+                <button type="button" id="shell-tools">壳层</button>
+              </div>
+              <span class="quick-action-divider" aria-hidden="true"></span>
+              <button class="quick-action-button" id="quick-select-all" type="button" title="全选画布组件" aria-label="全选画布组件">▧</button>
+              <button class="quick-action-button" id="quick-add-image" type="button" title="添加图片组件" aria-label="添加图片组件">▣</button>
+              <button class="quick-action-button" id="quick-add-text" type="button" title="添加文本组件" aria-label="添加文本组件">T</button>
+              <button class="quick-action-button" id="quick-reset-selection" type="button" title="重置选中位置" aria-label="重置选中位置">↺</button>
+              <button class="quick-action-button danger" id="quick-delete-selection" type="button" title="删除选中组件" aria-label="删除选中组件">⌫</button>
+            </div>
+            <div class="preview-tools" aria-label="预览模式">
+              <span class="preview-scale" id="preview-scale">1512 × 944 · 100%</span>
+              <div class="responsive-preview-switch" role="group" aria-label="响应式尺寸">
+                <button class="segment active" type="button" data-responsive-preview="live">实时</button>
+                <button class="segment" type="button" data-responsive-preview="compact">窄</button>
+                <button class="segment" type="button" data-responsive-preview="short">矮</button>
+              </div>
+              <button class="segment active" type="button" data-preview="desktop">编辑</button>
+              <button class="segment" type="button" data-preview="clean">预览</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <div class="preview-window" id="preview-window">
+              <div class="preview-backdrop" id="preview-backdrop"></div>
+              <div class="window-bar">
+                <div class="window-left" aria-hidden="true">
+                  <div class="traffic-lights"><i></i><i></i><i></i></div>
+                  <div class="window-navigation"><i>▯</i><i>‹</i><i>›</i></div>
+                </div>
+                <span id="preview-window-title">Codex</span>
+                <div class="window-actions" aria-label="原生窗口控制预览"><button class="mock-friend-entry" id="preview-friend-entry" type="button" title="宠物串门">访</button><i>☷</i><i>▔</i><i>◫</i></div>
+              </div>
+              <div class="mock-shell-topbar" id="preview-shell-topbar" aria-label="经典顶部工具栏预览">
+                <strong id="preview-shell-title">Codex</strong>
+                <nav id="preview-shell-actions" aria-label="顶部入口预览"></nav>
+              </div>
+              <div class="mock-app">
+                <aside class="mock-sidebar" data-studio-module="sidebar" data-module-label="侧边栏">
+                  <div class="mock-wordmark"><b id="preview-sidebar-brand" data-inline-edit="sidebar.brand" title="双击编辑">Codex</b><i aria-hidden="true">⌕</i></div>
+                  <nav class="mock-sidebar-actions" aria-label="侧边栏入口预览">
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="newTask"><i data-icon-edit="sidebar.newTask" title="双击换图标">✎</i><span data-inline-edit="sidebar.action.newTask.label" title="双击编辑">新建任务</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="scheduled"><i data-icon-edit="sidebar.scheduled" title="双击换图标">◷</i><span data-inline-edit="sidebar.action.scheduled.label" title="双击编辑">已安排</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="plugins"><i data-icon-edit="sidebar.plugins" title="双击换图标">◎</i><span data-inline-edit="sidebar.action.plugins.label" title="双击编辑">插件</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="sites"><i data-icon-edit="sidebar.sites" title="双击换图标">▦</i><span data-inline-edit="sidebar.action.sites.label" title="双击编辑">站点</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="pullRequests"><i data-icon-edit="sidebar.pullRequests" title="双击换图标">⑂</i><span data-inline-edit="sidebar.action.pullRequests.label" title="双击编辑">拉取请求</span></button>
+                    <button type="button" tabindex="-1" data-preview-sidebar-action="chat"><i data-icon-edit="sidebar.chat" title="双击换图标">⊕</i><span data-inline-edit="sidebar.action.chat.label" title="双击编辑">聊天</span></button>
+                  </nav>
+                  <div class="mock-section-label">项目</div>
+                  <div class="mock-thread active"><span></span><i>主题管理工具</i></div>
+                  <div class="mock-thread"><span></span><i>优化应用体验</i></div>
+                  <div class="mock-thread"><span></span><i>检查项目结构</i></div>
+                  <div class="mock-user"><span>W</span><i>Workspace</i><b>•••</b></div>
+                </aside>
+                <section class="mock-main">
+                  <div class="mock-conversation">
+                    <div class="mock-welcome-component" id="preview-welcome" role="group" aria-label="欢迎区模块">
+                      <div class="mock-home-icon" id="preview-home-icon" data-studio-module="icon" data-module-label="欢迎图标" data-module-draggable="true" aria-hidden="true"><span>›_</span></div>
+                      <div class="mock-welcome-copy" id="preview-welcome-copy" data-studio-module="copy" data-module-label="欢迎文案" data-module-draggable="true">
+                        <div class="mock-kicker" id="preview-kicker" data-inline-edit="copy.kicker" title="双击编辑">CODING WITH CONTEXT</div>
+                        <h2 id="preview-headline" data-inline-edit="copy.headline" title="双击编辑">今天想构建什么？</h2>
+                        <p id="preview-subtitle" data-inline-edit="copy.subtitle" title="双击编辑">主题定义保持简单，体验保持完整。</p>
+                      </div>
+                    </div>
+                    <div class="mock-suggestions" id="preview-suggestions" data-studio-module="cards" data-module-label="快捷卡片" data-module-draggable="true" aria-label="快捷卡片预览">
+                      <button type="button" tabindex="-1" data-preview-card="0"><i data-icon-edit="card.0" title="双击换图标"></i><span data-inline-edit="card.0" title="双击编辑">探索并理解代码</span></button>
+                      <button type="button" tabindex="-1" data-preview-card="1"><i data-icon-edit="card.1" title="双击换图标"></i><span data-inline-edit="card.1" title="双击编辑">构建新功能、应用或工具</span></button>
+                      <button type="button" tabindex="-1" data-preview-card="2"><i data-icon-edit="card.2" title="双击换图标"></i><span data-inline-edit="card.2" title="双击编辑">审查代码并提出修改建议</span></button>
+                      <button type="button" tabindex="-1" data-preview-card="3"><i data-icon-edit="card.3" title="双击换图标"></i><span data-inline-edit="card.3" title="双击编辑">修复问题和失败</span></button>
+                    </div>
+                  </div>
+                  <div class="mock-widget-layer" id="preview-widgets" aria-label="图片组件预览"></div>
+                  <div class="mock-composer" data-studio-module="composer" data-module-label="输入框">
+                    <span>输入下一步需求</span>
+                    <div><i>＋</i><b>⌘ ↵</b><button type="button" tabindex="-1">↑</button></div>
+                  </div>
+                </section>
+                <aside class="mock-pet-dock" id="preview-pet-dock" data-studio-module="rightSidebar" data-module-label="右侧栏" aria-label="右侧栏预览">
+                  <header id="preview-right-sidebar-title">主题工具坞</header>
+                  <section aria-hidden="true">
+                    <strong id="preview-pet-title">Codex 小伙伴</strong>
+                    <div class="mock-pet-stage"><span id="preview-pet-placeholder" class="primary-pet-placeholder">上传宠物图片</span><img id="preview-pet-image" class="primary-pet" alt=""><span id="preview-buddy-pet-placeholder" class="buddy-pet-placeholder">上传访客图片</span><img id="preview-buddy-pet-image" class="buddy-pet" alt=""><small id="preview-pet-speech">今天也一起把事情做好。</small><small id="preview-buddy-pet-speech" class="buddy-speech">我来串门啦。</small></div>
+                  </section>
+                  <nav class="mock-side-utilities" aria-label="原生右侧栏功能"><span data-right-utility="files">文件</span><span data-right-utility="tasks">侧边任务</span><span data-right-utility="browser">浏览器</span><span data-right-utility="terminal">终端</span></nav>
+                </aside>
+              </div>
+              <div class="mock-shell-statusbar" id="preview-shell-statusbar"><span id="preview-status-text">Codex 已就绪</span><b>● 在线</b></div>
+              <div class="selection-marquee" id="selection-marquee" aria-hidden="true" hidden></div>
+            </div>
+          </div>
+
+          <div class="apply-dock">
+            <div class="apply-state">
+              <span class="state-symbol" id="state-symbol" aria-hidden="true">○</span>
+              <div><strong id="phase-title">准备就绪</strong><small id="phase-detail">选择主题并应用到 Codex</small></div>
+            </div>
+            <div class="dock-actions">
+              <button class="text-button" id="reset-theme" type="button">重置为默认</button>
+              <button class="text-button danger" id="delete-theme" type="button" disabled>删除</button>
+              <button class="text-button" id="pause-theme" type="button">暂停主题</button>
+              <button class="secondary-button" id="save-theme" type="button" disabled>保存修改</button>
+              <button class="primary-button" id="apply-theme" type="button"><span>应用到 Codex</span><b aria-hidden="true">↗</b></button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector" aria-label="主题参数">
+          <div class="panel-heading inspector-heading">
+            <div><p class="eyebrow">INSPECTOR</p><h2>主题参数</h2></div>
+          </div>
+
+          <section class="control-section module-inspector" id="inspector-module">
+            <div class="section-title"><strong id="selected-module-name">欢迎文案</strong><span>画布模块</span></div>
+            <div class="component-position-row">
+              <span><i aria-hidden="true">⌖</i><b id="module-position-status">X 0 · Y 0</b></span>
+              <span class="module-actions">
+                <button id="module-reset-position" type="button">重置位置</button>
+                <button id="module-delete" class="danger" type="button">删除组件</button>
+              </span>
+            </div>
+            <p>单击选中，拖拽移动；双击文字编辑，双击图标换图。预览模式不会显示辅助框。</p>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title"><strong>主视觉</strong><span id="image-state">没有图片</span></div>
+            <button class="image-drop" id="image-drop" type="button">
+              <span class="image-icon" aria-hidden="true">◫</span>
+              <span><strong>选择背景图片</strong><small>PNG、JPEG、WebP · 最大 8 MB</small></span>
+              <b aria-hidden="true">›</b>
+            </button>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title"><strong>颜色</strong><button id="extract-colors" type="button" disabled>从图片取色</button></div>
+            <div class="color-controls">
+              <label><span>强调色</span><span class="color-input"><input type="color" data-color="accent"><input type="text" data-color-text="accent" maxlength="7"></span></label>
+              <label><span>辅助色</span><span class="color-input"><input type="color" data-color="secondary"><input type="text" data-color-text="secondary" maxlength="7"></span></label>
+              <label><span>界面底色</span><span class="color-input"><input type="color" data-color="surface"><input type="text" data-color-text="surface" maxlength="7"></span></label>
+              <label><span>文字颜色</span><span class="color-input"><input type="color" data-color="text"><input type="text" data-color-text="text" maxlength="7"></span></label>
+            </div>
+          </section>
+
+          <section class="control-section welcome-controls" id="inspector-welcome">
+            <div class="section-title"><strong>欢迎区</strong><span>模块化编辑</span></div>
+            <div class="alignment-switch" role="group" aria-label="欢迎组件文字对齐">
+              <button type="button" data-welcome-align="left">左对齐</button>
+              <button type="button" data-welcome-align="center" class="active">居中</button>
+              <button type="button" data-welcome-align="right">右对齐</button>
+            </div>
+            <div class="visibility-controls">
+              <label class="visibility-row"><span>欢迎图标</span><input type="checkbox" data-welcome-visibility="icon" checked><i aria-hidden="true"></i></label>
+              <label class="visibility-row"><span>标题文案</span><input type="checkbox" data-welcome-visibility="copy" checked><i aria-hidden="true"></i></label>
+            </div>
+            <div class="inspector-subsection" id="inspector-cards">
+              <div class="item-editor-heading">
+                <span>快捷卡片</span>
+                <span class="card-toolbar">
+                  <button id="select-all-cards" type="button" title="全选卡片" aria-label="全选卡片">全</button>
+                  <button id="reset-selected-cards" type="button" title="重置选中卡片" aria-label="重置选中卡片">↺</button>
+                  <button id="delete-selected-cards" class="danger" type="button" title="删除选中卡片" aria-label="删除选中卡片">×</button>
+                  <button id="add-card" type="button" title="新增快捷卡片" aria-label="新增快捷卡片">＋</button>
+                </span>
+              </div>
+              <div class="item-editor" id="card-editor" aria-label="快捷卡片编辑器"></div>
+            </div>
+            <div class="copy-controls">
+              <label><span>眉题</span><input type="text" data-copy="kicker" maxlength="40" placeholder="CODING WITH CONTEXT"></label>
+              <label><span>标题</span><input type="text" data-copy="headline" maxlength="80" placeholder="今天想构建什么？"></label>
+              <label><span>说明</span><textarea data-copy="subtitle" maxlength="140" rows="2" placeholder="主题定义保持简单，体验保持完整。"></textarea></label>
+            </div>
+          </section>
+
+          <section class="control-section sidebar-controls" id="inspector-sidebar">
+            <div class="section-title"><strong>侧边栏</strong><span>品牌与入口</span></div>
+            <label class="sidebar-brand-control"><span>左上角名称</span><input id="sidebar-brand" type="text" maxlength="24" placeholder="Codex"></label>
+            <div class="sidebar-action-control">
+              <span>入口名称、图标与显隐</span>
+              <div class="item-editor" id="sidebar-actions-editor" aria-label="侧边栏入口编辑器"></div>
+            </div>
+          </section>
+
+          <section class="control-section widget-controls" id="inspector-widgets">
+            <div class="section-title"><strong>组件</strong><span class="widget-add-actions"><button id="add-widget" type="button">图片</button><button id="add-text-widget" type="button">文本框</button></span></div>
+            <div class="widget-list" id="widget-list" aria-label="组件列表"></div>
+            <div class="widget-settings" id="widget-settings" hidden>
+              <label><span>名称</span><input id="widget-name" type="text" maxlength="48"></label>
+              <label id="widget-text-control"><span>文字</span><textarea id="widget-text" maxlength="140" rows="3"></textarea></label>
+              <div class="composer-attachment-switch" id="widget-attachment-control" role="group" aria-label="组件布局方式">
+                <button type="button" data-widget-attachment="free">自由</button>
+                <button type="button" data-widget-attachment="composer-frame">贴边</button>
+                <button type="button" data-widget-attachment="composer-cover">覆盖</button>
+              </div>
+              <label class="select-control"><span>语义锚点</span><select id="widget-anchor"><option value="main">主内容区</option><option value="welcome">欢迎区</option><option value="cards">快捷卡片</option><option value="composer">输入框</option></select></label>
+              <div class="scale-switch" id="widget-depth-control" role="group" aria-label="景深层级">
+                <button type="button" data-widget-depth="background">背景</button>
+                <button type="button" data-widget-depth="content">中景</button>
+                <button type="button" data-widget-depth="foreground">前景</button>
+              </div>
+              <div class="range-controls compact-ranges">
+                <label id="widget-width-control"><span>宽度 <output id="widget-width-output"></output></span><input id="widget-width" type="range" min="2" max="80" step="0.5"></label>
+                <label><span>透明度 <output id="widget-opacity-output"></output></span><input id="widget-opacity" type="range" min="0.05" max="1" step="0.01"></label>
+                <label><span>旋转 <output id="widget-rotation-output"></output></span><input id="widget-rotation" type="range" min="-180" max="180" step="1"></label>
+                <label><span>景深模糊 <output id="widget-blur-output"></output></span><input id="widget-blur" type="range" min="0" max="24" step="0.5"></label>
+                <label><span>轻量视差 <output id="widget-parallax-output"></output></span><input id="widget-parallax" type="range" min="0" max="1" step="0.05"></label>
+              </div>
+              <div class="scale-switch" id="widget-fit-control" role="group" aria-label="图片填充方式">
+                <button type="button" data-widget-fit="contain">完整显示</button>
+                <button type="button" data-widget-fit="cover">裁切填充</button>
+              </div>
+              <div class="scale-switch" id="widget-orientation-control" role="group" aria-label="文本方向">
+                <button type="button" data-widget-orientation="horizontal">横向</button>
+                <button type="button" data-widget-orientation="vertical">竖向</button>
+              </div>
+              <div class="widget-rotate-actions" role="group" aria-label="快捷旋转">
+                <button type="button" data-widget-rotate="-90" title="向左旋转 90 度">↶ 90°</button>
+                <button type="button" data-widget-rotate="90" title="向右旋转 90 度">↷ 90°</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-section right-sidebar-controls" id="inspector-right-sidebar">
+            <div class="section-title"><strong>右侧栏</strong><span>原生工具与宠物</span></div>
+            <div class="visibility-controls">
+              <label class="visibility-row"><span>启用主题右侧栏</span><input id="right-sidebar-enabled" type="checkbox"><i aria-hidden="true"></i></label>
+            </div>
+            <label class="sidebar-brand-control"><span>右侧栏标题</span><input id="right-sidebar-title" type="text" maxlength="32"></label>
+            <div class="range-controls compact-ranges">
+              <label><span>宽度 <output id="right-sidebar-width-output"></output></span><input id="right-sidebar-width" type="range" min="14" max="30" step="1"></label>
+              <label><span>表面不透明度 <output id="right-sidebar-opacity-output"></output></span><input id="right-sidebar-opacity" type="range" min="0.45" max="1" step="0.01"></label>
+            </div>
+            <div class="visibility-controls utility-visibility-controls">
+              <label class="visibility-row"><span>文件</span><input type="checkbox" data-right-utility-visibility="files"><i aria-hidden="true"></i></label>
+              <label class="visibility-row"><span>侧边任务</span><input type="checkbox" data-right-utility-visibility="tasks"><i aria-hidden="true"></i></label>
+              <label class="visibility-row"><span>浏览器</span><input type="checkbox" data-right-utility-visibility="browser"><i aria-hidden="true"></i></label>
+              <label class="visibility-row"><span>终端</span><input type="checkbox" data-right-utility-visibility="terminal"><i aria-hidden="true"></i></label>
+            </div>
+          </section>
+
+          <section class="control-section composer-controls" id="inspector-composer">
+            <div class="section-title"><strong>输入框</strong><span>独立样式</span></div>
+            <div class="composer-style-switch" role="group" aria-label="输入框样式">
+              <button type="button" data-composer-style="glass" class="active">玻璃</button>
+              <button type="button" data-composer-style="glow">荧光边缘</button>
+              <button type="button" data-composer-style="image">图片覆盖</button>
+            </div>
+            <div class="range-controls compact-ranges">
+              <label><span>荧光强度 <output data-composer-output="glowIntensity"></output></span><input type="range" data-composer-range="glowIntensity" min="0" max="1" step="0.01"></label>
+              <label><span>图片可见度 <output data-composer-output="imageOpacity"></output></span><input type="range" data-composer-range="imageOpacity" min="0" max="0.8" step="0.01"></label>
+            </div>
+          </section>
+
+          <section class="control-section shell-controls" id="inspector-shell">
+            <div class="section-title"><strong>原生组件换肤</strong><span>兼容 Codex 布局</span></div>
+            <div class="shell-preset-switch" role="group" aria-label="壳层风格">
+              <button type="button" data-shell-preset="native" class="active">原生</button>
+              <button type="button" data-shell-preset="classic-blue">经典蓝</button>
+            </div>
+            <div class="visibility-controls">
+              <label class="visibility-row"><span>顶部原生快捷栏</span><input type="checkbox" data-shell-visibility="topbar" checked><i aria-hidden="true"></i></label>
+              <label class="visibility-row" hidden><span>旧版右侧栏宠物槽</span><input type="checkbox" data-shell-visibility="petDock" checked><i aria-hidden="true"></i></label>
+              <label class="visibility-row" hidden><span>输入区状态样式</span><input type="checkbox" data-shell-visibility="statusbar" checked><i aria-hidden="true"></i></label>
+            </div>
+            <div class="copy-controls shell-copy-controls">
+              <label hidden><span>窗口标题</span><input id="shell-title" type="text" maxlength="48"></label>
+              <label hidden><span>宠物区标题</span><input id="pet-dock-title" type="text" maxlength="32"></label>
+              <label hidden><span>空区提示</span><input id="pet-dock-placeholder" type="text" maxlength="56"></label>
+              <label hidden><span>状态栏文字</span><input id="shell-status-text" type="text" maxlength="64"></label>
+            </div>
+            <div class="range-controls compact-ranges">
+              <label><span>Studio 右栏宽度 <output id="pet-dock-width-output"></output></span><input id="pet-dock-width" type="range" min="14" max="30" step="1"></label>
+              <label><span>字号比例 <output id="type-scale-output"></output></span><input id="type-scale" type="range" min="0.85" max="1.2" step="0.01"></label>
+            </div>
+            <div class="shell-font-row">
+              <label><span>界面字体</span><select id="ui-font"><option value="system">系统字体</option><option value="classic">经典 Tahoma</option><option value="rounded">圆体</option></select></label>
+              <label><span>代码字体</span><select id="code-font"><option value="system-mono">系统等宽</option><option value="classic-mono">经典 Console</option></select></label>
+            </div>
+            <div class="section-title shell-surface-title"><strong>原生组件表面</strong><span>标题栏、面板与代码区</span></div>
+            <div class="color-controls shell-surface-controls">
+              <label><span>标题蓝</span><span class="color-input"><input type="color" data-surface-color="chrome"><input type="text" data-surface-color-text="chrome" maxlength="7"></span></label>
+              <label><span>高光</span><span class="color-input"><input type="color" data-surface-color="chromeHighlight"><input type="text" data-surface-color-text="chromeHighlight" maxlength="7"></span></label>
+              <label><span>面板</span><span class="color-input"><input type="color" data-surface-color="panel"><input type="text" data-surface-color-text="panel" maxlength="7"></span></label>
+              <label><span>面板层次</span><span class="color-input"><input type="color" data-surface-color="panelAlt"><input type="text" data-surface-color-text="panelAlt" maxlength="7"></span></label>
+              <label><span>边框</span><span class="color-input"><input type="color" data-surface-color="border"><input type="text" data-surface-color-text="border" maxlength="7"></span></label>
+              <label><span>代码块</span><span class="color-input"><input type="color" data-surface-color="code"><input type="text" data-surface-color-text="code" maxlength="7"></span></label>
+              <label><span>行内代码</span><span class="color-input"><input type="color" data-surface-color="inlineCode"><input type="text" data-surface-color-text="inlineCode" maxlength="7"></span></label>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-title"><strong>材质</strong><span>玻璃表面</span></div>
+            <div class="range-controls">
+              <label><span>透明度 <output data-output="glassOpacity"></output></span><input type="range" data-range="glassOpacity" min="0.35" max="1" step="0.01"></label>
+              <label><span>模糊 <output data-output="blur"></output></span><input type="range" data-range="blur" min="0" max="36" step="1"></label>
+              <label><span>圆角 <output data-output="radius"></output></span><input type="range" data-range="radius" min="0" max="28" step="1"></label>
+              <label><span>背景压暗 <output data-output="backdropDim"></output></span><input type="range" data-range="backdropDim" min="0" max="0.75" step="0.01"></label>
+            </div>
+          </section>
+
+          <section class="control-section composition-section">
+            <div class="section-title"><strong>构图</strong><span>背景焦点</span></div>
+            <div class="position-grid" id="position-grid" role="group" aria-label="背景焦点">
+              <button type="button" data-position="0,0"></button><button type="button" data-position="50,0"></button><button type="button" data-position="100,0"></button>
+              <button type="button" data-position="0,50"></button><button type="button" data-position="50,50"></button><button type="button" data-position="100,50"></button>
+              <button type="button" data-position="0,100"></button><button type="button" data-position="50,100"></button><button type="button" data-position="100,100"></button>
+            </div>
+            <div class="scale-switch"><button type="button" data-scale="cover" class="active">铺满</button><button type="button" data-scale="contain">完整显示</button></div>
+          </section>
+        </aside>
+      </main>
+
+      <main class="pet-workspace" id="pet-workspace" hidden>
+        <aside class="pet-overview" aria-label="宠物功能说明">
+          <p class="eyebrow">NATIVE COMPANION</p>
+          <h1>宠物中心</h1>
+          <p class="pet-overview-copy">保留 Codex 官方宠物，为它增加成长、照顾、好友和串门互动。</p>
+          <div class="native-pet-card">
+            <span class="native-pet-mini" aria-hidden="true">›_</span>
+            <div><strong>Codex 原生宠物</strong><small>由 Codex Desktop 自己渲染</small></div>
+            <i>原生</i>
+          </div>
+          <ol class="pet-feature-list">
+            <li><span>01</span><div><strong>不改主题</strong><small>系统白色、黑色或默认外观都能使用</small></div></li>
+            <li><span>02</span><div><strong>不替换本体</strong><small>扩展挂在官方宠物旁边</small></div></li>
+            <li><span>03</span><div><strong>陪伴成长</strong><small>等级、状态和连续陪伴只保存在本机</small></div></li>
+            <li><span>04</span><div><strong>好友串门</strong><small>访客和邀请由独立服务通讯</small></div></li>
+          </ol>
+        </aside>
+
+        <section class="pet-stage-page" aria-label="宠物预览">
+          <header class="pet-page-heading">
+            <div><p class="eyebrow">LIVE PREVIEW</p><h2>默认 Codex + 宠物增强</h2></div>
+            <span class="native-only-badge">无主题 CSS</span>
+          </header>
+          <div class="pet-canvas">
+            <div class="pet-codex-window">
+              <div class="pet-window-bar"><span><i></i><i></i><i></i></span><b>Codex</b><em>好友</em></div>
+              <aside class="pet-mock-sidebar"><strong>Codex</strong><span>新建任务</span><span>已安排</span><span>插件</span><span>站点</span><small>项目</small><span class="active">主题管理工具</span></aside>
+              <div class="pet-native-scene">
+                <div class="pet-scene-copy"><small>CODEX NATIVE</small><strong>官方宠物仍由 Codex 控制。</strong><p>Studio 只把访客和好友入口安全地挂在旁边。</p></div>
+                <section class="pet-care-preview" id="pet-care-preview" aria-label="成长状态预览">
+                  <header><span><strong id="pet-care-level">Lv.1</strong><small id="pet-care-summary">状态很好 · 连续陪伴 1 天</small></span><em id="pet-care-daily">今日 0/4</em></header>
+                  <div class="pet-care-progress"><i id="pet-care-progress-fill"></i></div>
+                  <div class="pet-care-preview-metrics"><span data-care-metric="mood" style="--value:82%">心情<b></b></span><span data-care-metric="fullness" style="--value:82%">饱腹<b></b></span><span data-care-metric="cleanliness" style="--value:86%">清洁<b></b></span><span data-care-metric="energy" style="--value:78%">活力<b></b></span></div>
+                  <div class="pet-care-preview-actions" aria-label="成长互动预览"><button type="button" data-pet-care-preview="feed">喂食</button><button type="button" data-pet-care-preview="clean">清洁</button><button type="button" data-pet-care-preview="play">玩耍</button><button type="button" data-pet-care-preview="rest">休息</button></div>
+                </section>
+                <div class="pet-visitor-preview" id="pet-page-visitor" data-position="center" data-motion="breathe">
+                  <span class="pet-visitor-speech" id="pet-page-visitor-speech">我来串门啦。</span>
+                  <span class="pet-visitor-placeholder" id="pet-page-visitor-placeholder">访客</span>
+                  <img id="pet-page-visitor-image" alt="访客宠物">
+                </div>
+                <div class="native-pet-preview" aria-label="Codex 原生宠物示意"><span>›_</span><small>原生</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="apply-dock pet-apply-dock">
+            <div class="apply-state"><span class="state-symbol" id="pet-state-symbol">◉</span><div><strong id="pet-phase-title">独立宠物配置</strong><small id="pet-phase-detail">应用时会先恢复 Codex 原生外观</small></div></div>
+            <div class="dock-actions"><button class="text-button" id="reset-pet" type="button">撤销修改</button><button class="secondary-button" id="save-pet" type="button">保存宠物配置</button><button class="primary-button" id="apply-pet" type="button"><span>仅应用宠物</span><b>↗</b></button></div>
+          </div>
+        </section>
+
+        <aside class="pet-inspector" aria-label="宠物设置">
+          <div class="panel-heading inspector-heading"><div><p class="eyebrow">COMPANION</p><h2>宠物设置</h2></div></div>
+          <section class="control-section pet-controls" id="inspector-pet">
+            <div class="section-title"><strong>Codex 原生宠物</strong><span>保持官方形象</span></div>
+            <div class="visibility-controls"><label class="visibility-row"><span>启用宠物增强</span><input id="pet-enabled" type="checkbox"><i aria-hidden="true"></i></label></div>
+            <div class="copy-controls">
+              <label><span>好友系统显示名</span><input id="pet-name" type="text" maxlength="32"></label>
+              <label><span>默认问候</span><textarea id="pet-speech" maxlength="80" rows="2"></textarea></label>
+            </div>
+            <div class="section-title pet-style-title"><strong>我的宠物外观</strong><span>本机与好友串门时显示</span><button id="pet-image-button" type="button">上传自定义</button></div>
+            <div class="pet-style-grid" id="pet-style-grid" aria-label="像素宠物样式">
+              <button type="button" data-pet-style="native"><i class="pet-style-native-avatar" aria-hidden="true">›_</i><span><strong>Codex 原生</strong><small>官方模型</small></span></button>
+              <button type="button" data-pet-style="pixel-tanjiro"><img src="assets/pets/pixel-tanjiro.png" alt=""><span><strong>炭治郎</strong><small>鬼灭之刃</small></span></button>
+              <button type="button" data-pet-style="pixel-nezuko"><img src="assets/pets/pixel-nezuko.png" alt=""><span><strong>祢豆子</strong><small>鬼灭之刃</small></span></button>
+              <button type="button" data-pet-style="pixel-hunter-fox"><img src="assets/pets/pixel-hunter-fox.png" alt=""><span><strong>焰纹灵狐</strong><small>和风猎鬼</small></span></button>
+              <button type="button" data-pet-style="pixel-cloud-qilin"><img src="assets/pets/pixel-cloud-qilin.png" alt=""><span><strong>云岚灵兽</strong><small>仙侠</small></span></button>
+              <button type="button" data-pet-style="pixel-cyber-cat"><img src="assets/pets/pixel-cyber-cat.png" alt=""><span><strong>霓光机甲猫</strong><small>赛博动漫</small></span></button>
+              <button type="button" data-pet-style="pixel-star-owl"><img src="assets/pets/pixel-star-owl.png" alt=""><span><strong>星术猫头鹰</strong><small>魔法动漫</small></span></button>
+              <button type="button" data-pet-style="pixel-frieren"><img src="assets/pets/pixel-frieren.png" alt=""><span><strong>芙莉莲</strong><small>葬送的芙莉莲</small></span></button>
+              <button type="button" data-pet-style="pixel-anya"><img src="assets/pets/pixel-anya.png" alt=""><span><strong>阿尼亚</strong><small>间谍过家家</small></span></button>
+              <button type="button" data-pet-style="pixel-turbo-granny"><img src="assets/pets/pixel-turbo-granny.png" alt=""><span><strong>涡轮婆婆猫</strong><small>胆大党</small></span></button>
+              <button type="button" data-pet-style="pixel-tachikoma"><img src="assets/pets/pixel-tachikoma.png" alt=""><span><strong>塔奇克马</strong><small>攻壳机动队</small></span></button>
+              <button type="button" data-pet-style="pixel-han-li"><img src="assets/pets/pixel-han-li.png" alt=""><span><strong>韩立</strong><small>凡人修仙传</small></span></button>
+              <button type="button" data-pet-style="pixel-igris"><img src="assets/pets/pixel-igris.png" alt=""><span><strong>伊格利特</strong><small>我独自升级</small></span></button>
+            </div>
+            <div hidden><div class="scale-switch" id="pet-position-control"><button type="button" data-pet-position="top">顶部</button><button type="button" data-pet-position="center">居中</button><button type="button" data-pet-position="bottom">底部</button></div><div class="scale-switch" id="pet-motion-control"><button type="button" data-pet-motion="none">静止</button><button type="button" data-pet-motion="float">漂浮</button><button type="button" data-pet-motion="breathe">呼吸</button></div><div class="range-controls"><label><span>大小 <output id="pet-scale-output"></output></span><input id="pet-scale" type="range" min="0.35" max="1.25" step="0.01"></label></div></div>
+            <div class="section-title pet-care-title"><strong>陪伴成长</strong><span>独立本机记录</span></div>
+            <div class="visibility-controls"><label class="visibility-row"><span>启用成长与照顾</span><input id="pet-care-enabled" type="checkbox"><i aria-hidden="true"></i></label><label class="visibility-row"><span>在原生宠物旁显示状态</span><input id="pet-care-show-status" type="checkbox"><i aria-hidden="true"></i></label></div>
+            <div class="range-controls compact-ranges"><label><span>每日陪伴目标 <output id="pet-care-daily-goal-output"></output></span><input id="pet-care-daily-goal" type="range" min="1" max="12" step="1"></label></div>
+            <div class="section-title pet-buddy-title"><strong>串门访客</strong><button id="buddy-pet-image-button" type="button">选择访客图片</button></div>
+            <div class="visibility-controls"><label class="visibility-row"><span>允许访客串门</span><input id="buddy-pet-enabled" type="checkbox"><i aria-hidden="true"></i></label></div>
+            <label class="sidebar-brand-control"><span>官方伙伴预设</span><select id="buddy-pet-preset"><option value="native">Codex 原生</option><option value="pixel-tanjiro">炭治郎</option><option value="pixel-nezuko">祢豆子</option><option value="pixel-hunter-fox">焰纹灵狐</option><option value="pixel-cloud-qilin">云岚灵兽</option><option value="pixel-cyber-cat">霓光机甲猫</option><option value="pixel-star-owl">星术猫头鹰</option><option value="pixel-frieren">芙莉莲</option><option value="pixel-anya">阿尼亚</option><option value="pixel-turbo-granny">涡轮婆婆猫</option><option value="pixel-tachikoma">塔奇克马</option><option value="pixel-han-li">韩立</option><option value="pixel-igris">伊格利特</option><option value="custom">自定义图片…</option></select></label>
+            <div class="copy-controls"><label><span>访客名字</span><input id="buddy-pet-name" type="text" maxlength="32"></label><label><span>到访台词</span><textarea id="buddy-pet-speech" maxlength="80" rows="2"></textarea></label></div>
+            <div class="scale-switch" id="buddy-pet-position-control" role="group" aria-label="访客停靠位置"><button type="button" data-buddy-pet-position="top">顶部</button><button type="button" data-buddy-pet-position="center">居中</button><button type="button" data-buddy-pet-position="bottom">底部</button></div>
+            <div class="scale-switch pet-motion-switch" id="buddy-pet-motion-control" role="group" aria-label="访客动画"><button type="button" data-buddy-pet-motion="none">静止</button><button type="button" data-buddy-pet-motion="float">漂浮</button><button type="button" data-buddy-pet-motion="breathe">呼吸</button></div>
+            <div class="range-controls compact-ranges"><label><span>访客大小 <output id="buddy-pet-scale-output"></output></span><input id="buddy-pet-scale" type="range" min="0.35" max="1.25" step="0.01"></label></div>
+            <div class="section-title pet-interaction-title"><strong>串门互动</strong><span>访客到访后触发</span></div>
+            <div class="visibility-controls"><label class="visibility-row"><span>启用互动台词</span><input id="pet-interaction-enabled" type="checkbox"><i aria-hidden="true"></i></label></div>
+            <label class="sidebar-brand-control"><span>互动台词</span><input id="pet-interaction-speech" type="text" maxlength="80"></label>
+            <div class="section-title pet-social-title"><strong>好友服务</strong><span>账号与串门通讯</span></div>
+            <div class="visibility-controls"><label class="visibility-row"><span>启用真实好友系统</span><input id="pet-social-enabled" type="checkbox"><i aria-hidden="true"></i></label></div>
+            <div class="social-service-control"><label><span>服务地址</span><input id="pet-social-service-url" type="url" maxlength="200" spellcheck="false" placeholder="https://pet.unreal.ink"></label><button id="pet-social-test" type="button">测试连接</button></div>
+            <p class="social-service-status" id="pet-social-status">配置独立保存在本机；设备令牌不会写入主题或宠物配置。</p>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <input id="image-picker" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <input id="widget-picker" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <input id="pet-image-picker" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <input id="buddy-pet-image-picker" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+    <dialog id="restart-dialog">
+      <form method="dialog" class="dialog-content">
+        <span class="dialog-mark" aria-hidden="true">↻</span>
+        <p class="eyebrow">ONE-TIME RESTART</p>
+        <h2>需要重新启动 Codex</h2>
+        <p>为了建立本次本地调试会话，工具会先请求 Codex 正常退出，再自动打开并应用主题。当前任务请先保存。</p>
+        <div class="dialog-actions"><button value="cancel" class="text-button">取消</button><button value="confirm" class="primary-button">重启并应用</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "codex-theme-studio",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Local-first visual theme editor and hot-reload theme manager for Codex Desktop on macOS.",
+  "keywords": [
+    "codex",
+    "codex-desktop",
+    "openai-codex",
+    "theme-manager",
+    "theme-editor",
+    "macos",
+    "local-first",
+    "cdp",
+    "customization",
+    "developer-tools"
+  ],
+  "homepage": "https://github.com/JasonSTong/codex-theme-studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JasonSTong/codex-theme-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JasonSTong/codex-theme-studio/issues"
+  },
+  "license": "UNLICENSED",
+  "bin": {
+    "codex-theme-studio": "src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs start",
+    "start:no-open": "node src/cli.mjs start --no-open",
+    "check": "node --check src/cli.mjs && node --check src/server.mjs && node --check src/web/app.js && node --check src/pet-profile-store.mjs && node --check src/codex/theme-renderer.mjs && node --check src/codex/pet-only-renderer.mjs && node --check src/codex/pet-runtime.mjs && node --check src/codex/pet-care.mjs && node --check src/codex/pet-visit.mjs && node --check src/codex/pet-social.mjs && node --check src/codex/pet-social-bridge.mjs && node --check src/codex/pet-styles.mjs && node --check src/codex/pet-sprites.mjs && node --check src/codex/native-pet-bridge.mjs",
+    "test": "node --test",
+    "verify": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

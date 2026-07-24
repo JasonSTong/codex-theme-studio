@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Codex 宠物好友服务架构</title>
+  <desc id="desc">两个 Codex Desktop 客户端通过独立好友服务交换好友申请、在线状态和宠物串门事件，主题配置与设备令牌分离。</desc>
+  <rect width="1200" height="620" rx="28" fill="#0e1218"/>
+  <text x="56" y="68" fill="#eef4f6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">宠物串门是一条独立通讯链路</text>
+  <text x="56" y="98" fill="#8d9aa6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">主题决定外观，设备令牌证明身份，服务端只维护社交状态。</text>
+
+  <g transform="translate(56 146)">
+    <rect width="286" height="348" rx="20" fill="#151b23" stroke="#2b3642"/>
+    <circle cx="34" cy="34" r="8" fill="#73daca"/>
+    <text x="55" y="41" fill="#eef4f6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">Codex Desktop · A</text>
+    <rect x="24" y="76" width="238" height="64" rx="12" fill="#10151c" stroke="#27313c"/>
+    <text x="42" y="102" fill="#73daca" font-family="ui-monospace, monospace" font-size="12">THEME</text>
+    <text x="42" y="124" fill="#b7c1ca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">宠物外观 · 服务根地址</text>
+    <rect x="24" y="154" width="238" height="64" rx="12" fill="#10151c" stroke="#27313c"/>
+    <text x="42" y="180" fill="#8aa7ff" font-family="ui-monospace, monospace" font-size="12">LOCAL STORAGE</text>
+    <text x="42" y="202" fill="#b7c1ca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">按服务地址隔离的设备令牌</text>
+    <rect x="24" y="232" width="238" height="88" rx="12" fill="#10151c" stroke="#27313c"/>
+    <text x="42" y="258" fill="#eef4f6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">好友面板</text>
+    <text x="42" y="282" fill="#8d9aa6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">申请 · 邀请 · 接待 · 互动</text>
+    <text x="42" y="304" fill="#8d9aa6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">远端访客进入真实宠物位</text>
+  </g>
+
+  <g transform="translate(440 146)">
+    <rect width="320" height="348" rx="20" fill="#17201f" stroke="#3b685f" stroke-width="1.5"/>
+    <text x="26" y="40" fill="#73daca" font-family="ui-monospace, monospace" font-size="12" letter-spacing="2">INDEPENDENT SERVICE</text>
+    <text x="26" y="71" fill="#eef4f6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="700">Codex Companion Service</text>
+    <line x1="26" y1="92" x2="294" y2="92" stroke="#315049"/>
+    <g fill="#b7c1ca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+      <text x="46" y="128">设备身份与 8 位好友码</text>
+      <text x="46" y="164">好友申请与双向关系</text>
+      <text x="46" y="200">心跳在线状态</text>
+      <text x="46" y="236">串门状态机与互动记录</text>
+      <text x="46" y="272">游标长轮询事件</text>
+    </g>
+    <g fill="#73daca">
+      <circle cx="28" cy="123" r="4"/><circle cx="28" cy="159" r="4"/><circle cx="28" cy="195" r="4"/><circle cx="28" cy="231" r="4"/><circle cx="28" cy="267" r="4"/>
+    </g>
+    <rect x="26" y="298" width="268" height="28" rx="8" fill="#101815"/>
+    <text x="40" y="317" fill="#8d9aa6" font-family="ui-monospace, monospace" font-size="11">JSON store · token hash only</text>
+  </g>
+
+  <g transform="translate(858 146)">
+    <rect width="286" height="348" rx="20" fill="#151b23" stroke="#2b3642"/>
+    <circle cx="34" cy="34" r="8" fill="#8aa7ff"/>
+    <text x="55" y="41" fill="#eef4f6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700">Codex Desktop · B</text>
+    <rect x="24" y="76" width="238" height="64" rx="12" fill="#10151c" stroke="#27313c"/>
+    <text x="42" y="102" fill="#73daca" font-family="ui-monospace, monospace" font-size="12">THEME</text>
+    <text x="42" y="124" fill="#b7c1ca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">宠物外观 · 服务根地址</text>
+    <rect x="24" y="154" width="238" height="64" rx="12" fill="#10151c" stroke="#27313c"/>
+    <text x="42" y="180" fill="#8aa7ff" font-family="ui-monospace, monospace" font-size="12">LOCAL STORAGE</text>
+    <text x="42" y="202" fill="#b7c1ca" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">独立的设备令牌与身份</text>
+    <rect x="24" y="232" width="238" height="88" rx="12" fill="#10151c" stroke="#27313c"/>
+    <text x="42" y="258" fill="#eef4f6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">接待面板</text>
+    <text x="42" y="282" fill="#8d9aa6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">接受或婉拒串门邀请</text>
+    <text x="42" y="304" fill="#8d9aa6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">离场后保留有界历史</text>
+  </g>
+
+  <g stroke="#73daca" stroke-width="2" fill="none">
+    <path d="M342 270 H424"/><path d="M776 270 H858"/>
+    <path d="M424 270 l-10 -6 v12 z" fill="#73daca"/><path d="M776 270 l10 -6 v12 z" fill="#73daca"/>
+  </g>
+  <g stroke="#8aa7ff" stroke-width="2" fill="none">
+    <path d="M424 340 H342"/><path d="M858 340 H776"/>
+    <path d="M342 340 l10 -6 v12 z" fill="#8aa7ff"/><path d="M776 340 l-10 -6 v12 z" fill="#8aa7ff"/>
+  </g>
+  <text x="366" y="253" fill="#8d9aa6" font-family="ui-monospace, monospace" font-size="10">REST</text>
+  <text x="785" y="253" fill="#8d9aa6" font-family="ui-monospace, monospace" font-size="10">REST</text>
+  <text x="354" y="363" fill="#8d9aa6" font-family="ui-monospace, monospace" font-size="10">EVENTS</text>
+  <text x="789" y="363" fill="#8d9aa6" font-family="ui-monospace, monospace" font-size="10">EVENTS</text>
+
+  <rect x="56" y="530" width="1088" height="42" rx="12" fill="#111820" stroke="#26313c"/>
+  <text x="78" y="556" fill="#8d9aa6" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">边界：服务端不接触主题文件、Codex 对话或工作区；客户端不把设备令牌写进主题。</text>
+</svg>
